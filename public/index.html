@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fulvue Solutions — Data Architecture & AI Solutions</title>
+  <meta name="description" content="Enterprise data architecture, cloud solutions, and AI agent development. 17+ years of Fortune 500 and federal experience.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #111118;
+      --bg-card: #16161f;
+      --bg-card-hover: #1c1c28;
+      --text-primary: #f0f0f5;
+      --text-secondary: #a0a0b0;
+      --text-muted: #6a6a7a;
+      --accent: #4f5dff;
+      --accent-hover: #6370ff;
+      --accent-glow: rgba(79, 93, 255, 0.15);
+      --border: #222230;
+      --gradient-1: #4f5dff;
+      --gradient-2: #8b5cf6;
+      --gradient-3: #06b6d4;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* --- NAV --- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .nav-logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: white !important;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* --- HERO --- */
+    .hero {
+      padding: 160px 0 120px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 .gradient-text {
+      background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2), var(--gradient-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 500px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-muted);
+      background: var(--bg-card);
+    }
+
+    .hero-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 8px;
+      aspect-ratio: 1;
+    }
+
+    .hero-block {
+      border-radius: 12px;
+      transition: transform 0.3s;
+    }
+
+    .hero-block:hover { transform: scale(1.03); }
+    .hero-block:nth-child(1) { background: linear-gradient(135deg, #1a1a4e, #2d2d7a); }
+    .hero-block:nth-child(2) { background: linear-gradient(135deg, #1e3a5f, #2a5a8f); }
+    .hero-block:nth-child(3) { background: linear-gradient(135deg, #2d2d7a, #1a1a4e); grid-column: span 2; }
+
+    .hero-caption {
+      grid-column: span 2;
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-muted);
+      padding-top: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* --- SECTION COMMON --- */
+    section { padding: 100px 0; }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .section-tag::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+
+    .section-subtitle {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    .section-header {
+      margin-bottom: 64px;
+    }
+
+    /* --- SERVICES --- */
+    .services { background: var(--bg-secondary); }
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 64px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gradient-1), var(--gradient-2));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .service-card:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+    }
+
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--accent-glow);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    .service-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .service-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .service-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* --- PRODUCT (AutoFlow) --- */
+    .product {
+      background: var(--bg-primary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .product-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .product-stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .product-stat .number {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -1px;
+    }
+
+    .product-stat .label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .product-features {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .product-feature {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .product-feature .check {
+      width: 24px;
+      height: 24px;
+      background: var(--accent-glow);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent);
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .product-feature h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .product-feature p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* --- ABOUT --- */
+    .about { background: var(--bg-secondary); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .about-stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .about-stat .number {
+      font-size: 36px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--gradient-1), var(--gradient-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .about-stat .label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .about-text p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .about-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .badge {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* --- RESOURCES --- */
+    .resources { background: var(--bg-primary); }
+
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .resource-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      transition: all 0.3s;
+    }
+
+    .resource-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .resource-price {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .resource-type {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .resource-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .resource-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .resource-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      transition: gap 0.2s;
+    }
+
+    .resource-link:hover { gap: 10px; }
+
+    /* --- CONTACT --- */
+    .contact {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+
+    .contact-info h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      margin-top: 28px;
+    }
+
+    .contact-info h3:first-child { margin-top: 0; }
+
+    .contact-info p, .contact-info a {
+      font-size: 16px;
+      color: var(--text-secondary);
+    }
+
+    .contact-info a:hover { color: var(--accent); }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .contact-form label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .contact-form textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .contact-form button {
+      align-self: flex-start;
+      margin-top: 8px;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background: var(--bg-primary);
+      border-top: 1px solid var(--border);
+      padding: 48px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-text {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+
+      .hero { padding: 120px 0 80px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero h1 { font-size: 36px; }
+      .hero p { font-size: 16px; }
+      .hero-visual { max-width: 400px; }
+
+      .services-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .services-grid { grid-template-columns: 1fr; }
+
+      .product-grid { grid-template-columns: 1fr; gap: 48px; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-stats { order: -1; }
+
+      .resources-grid { grid-template-columns: 1fr; }
+
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .section-title { font-size: 32px; }
+
+      .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">Fulvue <span>Solutions</span></div>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#product">AutoFlow</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#contact" class="nav-cta">Get in touch</a></li>
+      </ul>
+      <button class="mobile-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('show')">&#9776;</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-tag">Data Architecture & AI Solutions</div>
+          <h1>
+            Full visibility<br>
+            <span class="gradient-text">into your digital future</span>
+          </h1>
+          <p>We design data platforms, build AI agents, and modernize enterprise systems. 17+ years of Fortune 500 and federal experience — from cloud migrations to production-grade AI.</p>
+          <div class="hero-buttons">
+            <a href="#contact" class="btn-primary">Explore services &#8594;</a>
+            <a href="#about" class="btn-secondary">Learn more</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-block"></div>
+          <div class="hero-block"></div>
+          <div class="hero-block"></div>
+          <div class="hero-caption">Clarity through technology.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="services-header">
+        <div>
+          <div class="section-tag">Services</div>
+          <h2 class="section-title">What we do</h2>
+          <p class="section-subtitle">End-to-end technology services that help organizations modernize, scale, and comply. Each engagement is tailored to your architecture and business context.</p>
+        </div>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">&#9729;</div>
+          <div class="service-label">Cloud</div>
+          <h3>Cloud Architecture & Migration</h3>
+          <p>Design, deploy, and optimize cloud infrastructure on Azure, AWS, and Snowflake. We've migrated 80% of a 55K-user platform to cloud — cutting costs 50%.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#9881;</div>
+          <div class="service-label">Data</div>
+          <h3>Data Engineering & Pipelines</h3>
+          <p>Production ETL pipelines using Databricks, Azure Data Factory, and Spark. Real-time streaming, batch processing, and data quality at enterprise scale.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#128270;</div>
+          <div class="service-label">AI</div>
+          <h3>AI Agent Development</h3>
+          <p>Custom AI agents using RAG, LangChain, and Semantic Kernel. From intelligent document processing to automated compliance monitoring.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#128274;</div>
+          <div class="service-label">Security</div>
+          <h3>Compliance & Governance</h3>
+          <p>Implementation and audit-readiness for HIPAA, FedRAMP, SOX, and NIST frameworks. We've built systems that pass federal security reviews.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#128200;</div>
+          <div class="service-label">Analytics</div>
+          <h3>Data Analytics & BI</h3>
+          <p>Power BI dashboards, predictive models, and actionable insights. Transform raw data into business intelligence that drives decisions.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#128176;</div>
+          <div class="service-label">Optimization</div>
+          <h3>Cloud Cost Optimization</h3>
+          <p>Reduce Azure and AWS spend by 20-50% through right-sizing, reserved instances, and architecture improvements. Real savings, not theoretical.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT -->
+  <section class="product" id="product">
+    <div class="container">
+      <div class="product-grid">
+        <div>
+          <div class="section-tag">Flagship Product</div>
+          <h2 class="section-title">AutoFlow Payment Operations</h2>
+          <p class="section-subtitle" style="margin-bottom: 32px;">AI-powered payment exception engine that catches, classifies, and repairs payment errors in real-time. Built in Rust for production-grade reliability.</p>
+          <div class="product-features">
+            <div class="product-feature">
+              <div class="check">&#10003;</div>
+              <div>
+                <h4>Multi-Format Ingestion</h4>
+                <p>8 formats auto-detected — JSON, CSV, NACHA, ISO 8583, SWIFT MX, Visa/MC clearing, Parquet, Avro</p>
+              </div>
+            </div>
+            <div class="product-feature">
+              <div class="check">&#10003;</div>
+              <div>
+                <h4>Config-Driven Rules</h4>
+                <p>22+ configurable rules with confidence scoring. TOML-based — no code changes per client.</p>
+              </div>
+            </div>
+            <div class="product-feature">
+              <div class="check">&#10003;</div>
+              <div>
+                <h4>Layer 3 AI Agent</h4>
+                <p>LLM-assisted classification for edge cases that rule engines miss. What competitors don't have.</p>
+              </div>
+            </div>
+            <div class="product-feature">
+              <div class="check">&#10003;</div>
+              <div>
+                <h4>Compliance-Ready Output</h4>
+                <p>JSONL audit trails for OCC/FDIC compliance. Client-branded HTML and PDF reports.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="product-stats">
+            <div class="product-stat">
+              <div class="number">9,400+</div>
+              <div class="label">Lines of production Rust</div>
+            </div>
+            <div class="product-stat">
+              <div class="number">154</div>
+              <div class="label">Tests passing</div>
+            </div>
+            <div class="product-stat">
+              <div class="number">21</div>
+              <div class="label">Exception types handled</div>
+            </div>
+            <div class="product-stat">
+              <div class="number">45 min</div>
+              <div class="label">Saved per exception</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <div class="section-tag">About</div>
+          <h2 class="section-title">Built on trust,<br>driven by results</h2>
+          <p>Fulvue Solutions is led by Joseph Nemuri, a Senior Data Architect with 17+ years designing enterprise systems across Fortune 500 companies and federal agencies.</p>
+          <p>From PwC to the US Department of Transportation, we've built platforms that serve tens of thousands of users, pass federal security audits, and deliver measurable ROI. We don't just build software — we architect systems designed to last.</p>
+          <div class="about-badges">
+            <span class="badge">Azure</span>
+            <span class="badge">AWS</span>
+            <span class="badge">Databricks</span>
+            <span class="badge">Snowflake</span>
+            <span class="badge">FedRAMP</span>
+            <span class="badge">HIPAA</span>
+            <span class="badge">SOX</span>
+            <span class="badge">Rust</span>
+            <span class="badge">Python</span>
+            <span class="badge">Power BI</span>
+          </div>
+        </div>
+        <div class="about-stats">
+          <div class="about-stat">
+            <div class="number">17+</div>
+            <div class="label">Years of experience</div>
+          </div>
+          <div class="about-stat">
+            <div class="number">55K</div>
+            <div class="label">Users on platforms built</div>
+          </div>
+          <div class="about-stat">
+            <div class="number">50%</div>
+            <div class="label">Cloud cost reduction</div>
+          </div>
+          <div class="about-stat">
+            <div class="number">5+</div>
+            <div class="label">Compliance frameworks</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESOURCES -->
+  <section class="resources" id="resources">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Resources</div>
+        <h2 class="section-title">Free tools & resources</h2>
+        <p class="section-subtitle">We believe expertise should be accessible. Download guides, read insights, and learn from real-world experience.</p>
+      </div>
+      <div class="resources-grid">
+        <div class="resource-card">
+          <div class="resource-price">Free</div>
+          <div class="resource-type">Gumroad</div>
+          <h3>Databricks DE Associate Cheat Sheet</h3>
+          <p>6-page quick reference covering Delta Lake, Auto Loader, DLT pipelines, Unity Catalog, and exam traps. Built by someone who took the exam.</p>
+          <a href="https://fulvue.gumroad.com" class="resource-link" target="_blank">Download free &#8594;</a>
+        </div>
+        <div class="resource-card">
+          <div class="resource-price">$9.99</div>
+          <div class="resource-type">Etsy</div>
+          <h3>Prediabetic Wellness Planner</h3>
+          <p>35-page printable planner with HbA1c tracking, glycemic index reference, meal prep templates, and a 30-day sugar reduction challenge.</p>
+          <a href="https://www.etsy.com/listing/4483265531" class="resource-link" target="_blank">View on Etsy &#8594;</a>
+        </div>
+        <div class="resource-card">
+          <div class="resource-price">Free</div>
+          <div class="resource-type">Newsletter</div>
+          <h3>Systems Thinker on Substack</h3>
+          <p>Weekly essays on data architecture, AI agents, cloud strategy, and building a career in tech. Real insights from real projects.</p>
+          <a href="https://josephnemuri.substack.com" class="resource-link" target="_blank">Subscribe free &#8594;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="section-tag">Contact</div>
+          <h2 class="section-title">Let's build<br>something together</h2>
+          <p class="section-subtitle">Whether you're starting a new project, modernizing existing systems, or need expert guidance — we're ready to help.</p>
+          <h3>Email</h3>
+          <p><a href="mailto:info@fulvuesolutions.com">info@fulvuesolutions.com</a></p>
+          <h3>Location</h3>
+          <p>Tampa, FL</p>
+          <h3>Follow</h3>
+          <p>
+            <a href="https://josephnemuri.substack.com" target="_blank">Substack</a> &nbsp;&middot;&nbsp;
+            <a href="https://linkedin.com/in/josephnemuri" target="_blank">LinkedIn</a> &nbsp;&middot;&nbsp;
+            <a href="https://x.com/josephnemuri" target="_blank">X</a>
+          </p>
+        </div>
+        <div>
+          <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! We\'ll be in touch soon.');">
+            <div class="form-row">
+              <div>
+                <label>Your name</label>
+                <input type="text" placeholder="John Doe" required>
+              </div>
+              <div>
+                <label>Email</label>
+                <input type="email" placeholder="you@company.com" required>
+              </div>
+            </div>
+            <div>
+              <label>Company</label>
+              <input type="text" placeholder="Your company">
+            </div>
+            <div>
+              <label>Message</label>
+              <textarea placeholder="Tell us about your project..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Send message &#8594;</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-text">&copy; 2026 Fulvue Solutions LLC. All rights reserved.</div>
+        <ul class="footer-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#product">AutoFlow</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
